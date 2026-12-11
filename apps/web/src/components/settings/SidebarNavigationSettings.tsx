@@ -5,6 +5,8 @@ import {
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ChartNoAxesColumnIcon, ChevronDownIcon } from "lucide-react";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
+import { useSidebarUsagePanel } from "../../hooks/useSidebarUsagePanel";
+import { Switch } from "../ui/switch";
 import { IssueGlyph } from "../issue/issuePresentation";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { Button } from "../ui/button";
@@ -85,6 +87,38 @@ export function SidebarNavigationSettings() {
             })}
           </MenuPopup>
         </Menu>
+      }
+    />
+  );
+}
+
+export function SidebarUsagePanelSettings() {
+  const gt = useGT();
+  const setting = useSearchableSetting();
+  const [visible, setVisible] = useSidebarUsagePanel();
+  return (
+    <SettingsRow
+      {...setting("sidebar-usage-panel")}
+      devicePreference
+      description={
+        <T>
+          Show usage limits and today's tokens at the bottom of the sidebar. Saved on this device.
+        </T>
+      }
+      resetAction={
+        visible ? null : (
+          <SettingResetButton
+            ariaLabel={gt`Reset usage panel to default`}
+            onClick={() => setVisible(true)}
+          />
+        )
+      }
+      control={
+        <Switch
+          checked={visible}
+          onCheckedChange={(checked) => setVisible(Boolean(checked))}
+          aria-label={gt`Usage panel`}
+        />
       }
     />
   );

@@ -514,6 +514,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("hide show sidebar tabs pull requests issues usage")],
   },
   {
+    id: "sidebar-usage-panel",
+    title: msg("Usage panel"),
+    to: "/settings/general",
+    searchTerms: [msg("sidebar usage limits tokens today bars quota footer")],
+  },
+  {
     id: "project-order",
     title: msg("Project order"),
     to: "/settings/general",
